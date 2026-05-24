@@ -20,7 +20,7 @@ const FACE_CONFIG = {
   right: {
     position: [-0.501, 0, 0],
     rotation: [0, Math.PI / 2, 0],
-    Component: EchoesOfHomeFace,
+    Component: OtherProjectsFace,
   },
   back: {
     position: [0, 0, 0.501],
@@ -30,7 +30,7 @@ const FACE_CONFIG = {
   left: {
     position: [0.501, 0, 0],
     rotation: [0, -Math.PI / 2, 0],
-    Component: OtherProjectsFace,
+    Component: EchoesOfHomeFace,
   },
   top: {
     position: [0, -0.501, 0],

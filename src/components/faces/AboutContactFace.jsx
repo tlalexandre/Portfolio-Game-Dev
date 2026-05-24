@@ -1,53 +1,148 @@
+const LINKS = [
+  {
+    label: "Email",
+    icon: "✉",
+    href: "mailto:tanguy.lalexandre@gmail.com",
+    text: "tanguy.lalexandre@gmail.com",
+  },
+  {
+    label: "GitHub",
+    icon: "⌥",
+    href: "https://github.com/tlalexandre",
+    text: "github.com/tlalexandre",
+  },
+  {
+    label: "LinkedIn",
+    icon: "in",
+    href: "https://www.linkedin.com/in/tanguy-l-alexandre-software-development/",
+    text: "tanguy-l-alexandre",
+  },
+  {
+    label: "itch.io",
+    icon: "⬡",
+    href: "https://banditcook.itch.io/",
+    text: "banditcook.itch.io",
+  },
+];
+
+const S = {
+  body: {
+    fontSize: "12px",
+    color: "rgba(255,255,255,0.6)",
+    lineHeight: 1.75,
+    margin: 0,
+  },
+  scroll: {
+    flex: 1,
+    overflowY: "auto",
+    display: "flex",
+    flexDirection: "column",
+    gap: "14px",
+  },
+};
+
 export default function AboutContactFace({ isActive }) {
   return (
     <div
       style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        color: '#fff',
-        fontFamily: 'system-ui, sans-serif',
-        padding: '40px',
-        gap: '32px',
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        color: "#fff",
+        fontFamily: "system-ui, sans-serif",
+        padding: "36px 32px",
+        gap: "28px",
       }}
     >
-      {/* About — left */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <h2 style={{ fontSize: '22px', fontWeight: '700', margin: 0 }}>About</h2>
-        <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.7, margin: 0 }}>
-          Chef turned developer turned game developer.
-          I build interactive experiences that blend craft with code —
-          whether that's a web app or a world you can get lost in.
+      <style>{`
+        .about-scroll::-webkit-scrollbar { width: 3px; }
+        .about-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+        .about-scroll::-webkit-scrollbar-track { background: transparent; }
+        .about-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.12) transparent; }
+      `}</style>
+
+      {/* About — left column */}
+      <div
+        className="about-scroll"
+        style={{ ...S.scroll }}
+        onTouchStart={(e) => e.stopPropagation()}
+        onTouchEnd={(e) => e.stopPropagation()}
+      >
+        <h2 style={{ fontSize: "20px", fontWeight: "700", margin: 0, letterSpacing: "-0.5px" }}>
+          About
+        </h2>
+
+        <p style={{ ...S.body, color: "rgba(255,255,255,0.75)" }}>
+          I spent seven years as a chef before moving into tech — both are about crafting experiences for other people.
+        </p>
+
+        <p style={S.body}>
+          Full-Stack Diploma at Code Institute led me to four hackathons in a single year. That competitive streak pushed me toward game development — interactive spaces where design, systems, and player psychology all converge.
+        </p>
+
+        <p style={S.body}>
+          Game Dev Diploma followed. Now I'm building puzzle games in UE5 and designing systems that feel fair, surprising, and repeatable.
+        </p>
+
+        <p style={S.body}>
+          I'm looking for <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: "600" }}>Technical Designer</strong> or <strong style={{ color: "rgba(255,255,255,0.8)", fontWeight: "600" }}>Technical Artist</strong> roles — Dublin or remote Europe.
+        </p>
+
+        <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.3)", lineHeight: 1.6, margin: 0 }}>
+          What pulls me to game design: the moment a player solves something and feels clever — that's the only feedback that matters.
         </p>
       </div>
 
       {/* Divider */}
-      <div style={{ width: '1px', background: 'rgba(255,255,255,0.1)', alignSelf: 'stretch' }} />
+      <div style={{ width: "1px", background: "rgba(255,255,255,0.08)", alignSelf: "stretch", flexShrink: 0 }} />
 
-      {/* Contact — right */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <h2 style={{ fontSize: '22px', fontWeight: '700', margin: 0 }}>Contact</h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {[
-            { label: 'Email', href: 'mailto:your@email.com', text: 'your@email.com' },
-            { label: 'GitHub', href: '#', text: 'github.com/you' },
-            { label: 'LinkedIn', href: '#', text: 'linkedin.com/in/you' },
-            { label: 'itch.io', href: '#', text: 'you.itch.io' },
-          ].map(({ label, href, text }) => (
-            <div key={label}>
-              <p style={{ fontSize: '10px', color: 'rgba(255,255,255,0.3)', letterSpacing: '0.15em', textTransform: 'uppercase', margin: '0 0 2px' }}>{label}</p>
-              <a
-                href={href}
-                style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)', textDecoration: 'none' }}
-                onMouseEnter={e => e.target.style.color = '#fff'}
-                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.7)'}
+      {/* Contact — right column */}
+      <div style={{ width: "180px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
+        <h2 style={{ fontSize: "20px", fontWeight: "700", margin: 0, letterSpacing: "-0.5px" }}>
+          Contact
+        </h2>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+          {LINKS.map(({ label, icon, href, text }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                textDecoration: "none",
+                color: "rgba(255,255,255,0.55)",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.55)")}
+            >
+              <span
+                style={{
+                  width: "28px",
+                  height: "28px",
+                  borderRadius: "6px",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "11px",
+                  flexShrink: 0,
+                  background: "rgba(255,255,255,0.04)",
+                }}
               >
-                {text}
-              </a>
-            </div>
+                {icon}
+              </span>
+              <div>
+                <p style={{ fontSize: "9px", color: "rgba(255,255,255,0.3)", letterSpacing: "0.12em", textTransform: "uppercase", margin: "0 0 1px" }}>{label}</p>
+                <p style={{ fontSize: "10px", margin: 0, lineHeight: 1.3 }}>{text}</p>
+              </div>
+            </a>
           ))}
         </div>
       </div>
     </div>
-  )
+  );
 }

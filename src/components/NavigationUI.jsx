@@ -3,9 +3,9 @@ import { NAV_MAP } from "../hooks/useNavigation";
 
 const FACE_LABELS = {
   front: "Hero",
-  right: "Echoes of Home",
+  right: "Other Projects",
   back: "Chroma",
-  left: "Other Projects",
+  left: "Echoes of Home",
   top: "About + Contact",
   bottom: "...",
 };
@@ -31,12 +31,14 @@ export function NavigationUI({ navigation }) {
     [navigate, isTransitioning],
   );
 
-  // Hide the down arrow when it would navigate to the reserved bottom face
-  const showDown = NAV_MAP[currentFace]?.down !== "bottom";
+  // ↑ button calls go("down") → lands on NAV_MAP[face].down
+  // Hide it when that destination is the reserved bottom face
+  const showUp = NAV_MAP[currentFace]?.down !== "bottom";
 
   return (
     <div className="fixed inset-0 pointer-events-none z-50">
-      {/* Up arrow */}
+      {/* Up arrow — hidden when it would land on the reserved bottom face */}
+      {showUp && (
       <button
         className={`${BTN}`}
         style={{
@@ -45,11 +47,12 @@ export function NavigationUI({ navigation }) {
           left: "50%",
           transform: "translateX(-50%)",
         }}
-        onClick={() => go("up")}
+        onClick={() => go("down")}
         aria-label="Navigate up"
       >
         ↑
       </button>
+      )}
 
       {/* Left arrow */}
       <button
@@ -60,7 +63,7 @@ export function NavigationUI({ navigation }) {
           top: "50%",
           transform: "translateY(-50%)",
         }}
-        onClick={() => go("left")}
+        onClick={() => go("right")}
         aria-label="Navigate left"
       >
         ←
@@ -75,28 +78,26 @@ export function NavigationUI({ navigation }) {
           top: "50%",
           transform: "translateY(-50%)",
         }}
-        onClick={() => go("right")}
+        onClick={() => go("left")}
         aria-label="Navigate right"
       >
         →
       </button>
 
-      {/* Down arrow — hidden when destination is bottom (reserved) */}
-      {showDown && (
-        <button
-          className={`${BTN}`}
-          style={{
-            position: "absolute",
-            bottom: "128px",
-            left: "50%",
-            transform: "translateX(-50%)",
-          }}
-          onClick={() => go("down")}
-          aria-label="Navigate down"
-        >
-          ↓
-        </button>
-      )}
+      {/* Down arrow — always shown, leads to About+Contact (top) from horizontal faces */}
+      <button
+        className={`${BTN}`}
+        style={{
+          position: "absolute",
+          bottom: "128px",
+          left: "50%",
+          transform: "translateX(-50%)",
+        }}
+        onClick={() => go("up")}
+        aria-label="Navigate down"
+      >
+        ↓
+      </button>
 
       {/* Face label */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-[0.25em] uppercase font-light">
