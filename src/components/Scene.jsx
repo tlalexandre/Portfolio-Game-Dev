@@ -9,10 +9,19 @@ import { NavigationUI } from "./NavigationUI";
 import { useCallback, useState, useEffect } from "react";
 import echoesImg0 from "../assets/Echoes_Of_Home/echoes-of-home.png";
 import echoesImg1 from "../assets/Echoes_Of_Home/Screenshot 2026-04-04 162347.png";
-import echoesImg2 from "../assets/Echoes_Of_Home/Screenshot 2025-11-24 122451.png";
-import echoesImg3 from "../assets/Echoes_Of_Home/Screenshot 2025-12-27 112249.png";
+import echoesImg2 from "../assets/Echoes_Of_Home/Screenshot 2025-12-29 115746.png";
+import echoesImg3 from "../assets/Echoes_Of_Home/Screenshot 2025-11-24 122451.png";
+import echoesImg4 from "../assets/Echoes_Of_Home/Screenshot 2025-12-27 112249.png";
+import echoesImg5 from "../assets/Echoes_Of_Home/Screenshot 2026-04-17 154559.png";
 
-const ECHOES_IMAGES = [echoesImg0, echoesImg1, echoesImg2, echoesImg3];
+const ECHOES_IMAGES = [
+  echoesImg0,
+  echoesImg1,
+  echoesImg2,
+  echoesImg3,
+  echoesImg4,
+  echoesImg5,
+];
 
 export default function Scene() {
   const navigation = useNavigation();
@@ -36,7 +45,7 @@ export default function Scene() {
   return (
     <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
       <Canvas
-        camera={{ fov: 90 }}
+        camera={{ fov: 70 }}
         gl={{ antialias: true }}
         style={{ pointerEvents: "none" }}
       >
