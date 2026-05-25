@@ -45,7 +45,7 @@ export default function Scene() {
   return (
     <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
       <Canvas
-        camera={{ fov: 70 }}
+        camera={{ fov: 70, near: 0.01 }}
         gl={{ antialias: true }}
         style={{ pointerEvents: "none" }}
       >
@@ -116,10 +116,10 @@ export default function Scene() {
         <FacePlane
           imageUrls={ECHOES_IMAGES}
           activeIndex={echoesSection}
-          position={[0.499, 0.225, 0]}
+          position={[0.499, 0, 0]}
           rotation={[0, -Math.PI / 2, 0]}
           width={1}
-          height={0.55}
+          height={1}
         />
 
         {/* Top-right corner — looking in +X, screen-right is +Z */}
