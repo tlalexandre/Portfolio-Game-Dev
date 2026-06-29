@@ -1,4 +1,5 @@
 // Add thumbnails to src/assets/ and import them here when ready.
+import { useIsMobile } from "../../hooks/useIsMobile";
 
 // Face-space offsets (u = screen-right, v = screen-up) for each card in the
 // 2×2 grid. The right face has faceRight=[0,0,-1] and faceUp=[0,1,0], so
@@ -10,6 +11,7 @@ const PROJECTS = [
     desc: "Tower defence built in Phaser.js · 1st place, DevGames 2023",
     tags: ["JavaScript", "Phaser.js", "Game Jam"],
     gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+    poster: "/videos/neon-defence.jpg",
     offset: { u: -0.18, v: 0.13 }, // top-left card
   },
   {
@@ -29,17 +31,19 @@ const PROJECTS = [
     offset: { u: -0.18, v: -0.20 }, // bottom-left card
   },
   {
-    id: null, // placeholder — no overlay
-    name: "More coming soon",
-    desc: "Next project in progress",
-    tags: [],
-    gradient: "linear-gradient(135deg, #2c3e50 0%, #3d4f61 100%)",
+    id: "juniper",
+    name: "Wicked Wizard",
+    desc: "Juniper game jam · 7-day UE5 build · dev-log progression",
+    tags: ["Game Jam", "UE5"],
+    gradient: "linear-gradient(135deg, #134e5e 0%, #71b280 100%)",
+    poster: "/images/wicked-wizard.png",
     offset: { u: 0.18, v: -0.20 },  // bottom-right card
-    placeholder: true,
   },
 ];
 
 export default function OtherProjectsFace({ isActive }) {
+  const isMobile = useIsMobile();
+
   const handleCardClick = (project) => {
     if (project.placeholder || !project.id) return;
     window.dispatchEvent(
@@ -59,7 +63,9 @@ export default function OtherProjectsFace({ isActive }) {
         color: "#fff",
         fontFamily: "system-ui, sans-serif",
         background: "rgba(0,0,0,0.32)",
-        padding: "22px 22px 18px",
+        // On portrait phones the cube's side edges clip the face's outer ~12%,
+        // so pad the grid inward to keep card names inside the visible band.
+        padding: isMobile ? "30px 62px 26px" : "22px 22px 18px",
         gap: "14px",
         boxSizing: "border-box",
       }}
@@ -116,6 +122,13 @@ export default function OtherProjectsFace({ isActive }) {
               background: p.gradient,
               position: "relative",
             }}>
+              {p.poster && (
+                <img
+                  src={p.poster}
+                  alt=""
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              )}
               {p.placeholder && (
                 <div style={{
                   position: "absolute", inset: 0,

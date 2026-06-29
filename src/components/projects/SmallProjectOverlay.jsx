@@ -1,7 +1,13 @@
+import { useIsMobile } from '../../hooks/useIsMobile'
+import VideoPlayer from '../media/VideoPlayer'
+import VideoGallery from '../media/VideoGallery'
+
 /**
  * Generic full-screen overlay for smaller projects.
  * Receives a `project` object with:
  *   name, subtitle, gradient, tags[], body[] (paragraphs), link?, linkLabel?
+ *   video?  — { src, poster } single hero clip
+ *   clips?  — [{ src, poster, label, caption }] gallery (takes precedence)
  */
 export function SmallProjectOverlay({ onClose, project }) {
   const {
@@ -12,7 +18,12 @@ export function SmallProjectOverlay({ onClose, project }) {
     body = [],
     link,
     linkLabel = '↗ View Project',
+    video,
+    clips,
   } = project
+
+  const isMobile = useIsMobile()
+  const hasMedia = !!(video || clips)
 
   return (
     <div style={{
@@ -38,47 +49,66 @@ export function SmallProjectOverlay({ onClose, project }) {
         flexShrink: 0,
         display: 'flex',
         alignItems: 'center',
-        padding: '0 32px',
-        gap: '20px',
+        padding: isMobile ? '0 16px' : '0 32px',
+        gap: isMobile ? '12px' : '20px',
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         background: 'rgba(0,0,0,0.3)',
       }}>
         <button
           onClick={onClose}
-          style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '13px', cursor: 'pointer', padding: 0, letterSpacing: '0.01em' }}
+          style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '13px', cursor: 'pointer', padding: 0, letterSpacing: '0.01em', flexShrink: 0 }}
           onMouseEnter={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.85)' }}
           onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.4)' }}
         >
-          ← Portfolio
+          {isMobile ? '←' : '← Portfolio'}
         </button>
-        <div style={{ width: '1px', height: '18px', background: 'rgba(255,255,255,0.1)' }} />
+        <div style={{ width: '1px', height: '18px', background: 'rgba(255,255,255,0.1)', flexShrink: 0 }} />
         <p style={{ fontSize: '14px', fontWeight: '600', margin: 0, color: 'rgba(255,255,255,0.85)', letterSpacing: '-0.2px' }}>
           {name}
         </p>
       </header>
 
-      {/* Body: image left 45% / text right 55% */}
-      <div style={{ flex: 1, display: 'flex', overflow: 'hidden', minHeight: 0 }}>
+      {/* Body: image left 45% / text right 55% (stacked on mobile) */}
+      <div style={{
+        flex: 1,
+        display: 'flex',
+        flexDirection: isMobile ? 'column' : 'row',
+        overflowX: 'hidden',
+        overflowY: isMobile ? 'auto' : 'hidden',
+        minHeight: 0,
+      }}>
 
         {/* Hero */}
         <div style={{
-          width: '45%',
+          width: isMobile ? '100%' : '45%',
+          height: isMobile ? (hasMedia ? '300px' : '140px') : 'auto',
           flexShrink: 0,
           background: gradient,
           position: 'relative',
           overflow: 'hidden',
+          padding: hasMedia ? (isMobile ? '16px' : '24px') : 0,
+          boxSizing: 'border-box',
         }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.2)', pointerEvents: 'none' }} />
+          {clips ? (
+            <VideoGallery clips={clips} />
+          ) : video ? (
+            <div style={{ width: '100%', height: '100%' }}>
+              <VideoPlayer src={video.src} poster={video.poster} cover={false} />
+            </div>
+          ) : (
+            <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.2)', pointerEvents: 'none' }} />
+          )}
         </div>
 
         {/* Content */}
         <div
           className="sp-text"
           style={{
-            flex: 1,
-            overflowY: 'auto',
-            borderLeft: '1px solid rgba(255,255,255,0.06)',
-            padding: '48px 52px',
+            flex: isMobile ? 'none' : 1,
+            overflowY: isMobile ? 'visible' : 'auto',
+            borderLeft: isMobile ? 'none' : '1px solid rgba(255,255,255,0.06)',
+            borderTop: isMobile ? '1px solid rgba(255,255,255,0.06)' : 'none',
+            padding: isMobile ? '28px 22px 56px' : '48px 52px',
             minWidth: 0,
             display: 'flex',
             flexDirection: 'column',

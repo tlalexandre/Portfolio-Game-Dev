@@ -18,6 +18,26 @@ const SMALL_PROJECTS = {
     ],
     link:      'https://banditcook.itch.io/',
     linkLabel: '↗ Play on itch.io',
+    video:     { src: '/videos/neon-defence.mp4', poster: '/videos/neon-defence.jpg' },
+  },
+  'juniper': {
+    name:      'Wicked Wizard',
+    subtitle:  'Juniper Game Jam · 7-Day Build · June 2026',
+    gradient:  'linear-gradient(135deg, #134e5e 0%, #71b280 100%)',
+    tags:      ['Game Jam', 'UE5', 'Rapid Prototyping'],
+    body: [
+      'Wicked Wizard, built over the one-week Juniper game jam in June 2026. [Describe the core idea — what does the player do, and what was the design hook that made it worth pursuing in a week?]',
+      'The clips alongside are a dev-log progression across the jam, from first blockout to the playable build — each day’s build captured as the systems came together.',
+    ],
+    link:      'https://banditcook.itch.io/wickedwizard',
+    linkLabel: '↗ Play on itch.io',
+    clips: [
+      { src: '/videos/juniper-1.mp4', poster: '/videos/juniper-1.jpg', label: 'Day 1', caption: 'Day 1 — first blockout and core loop coming online.' },
+      { src: '/videos/juniper-2.mp4', poster: '/videos/juniper-2.jpg', label: 'Day 2', caption: 'Day 2 — [what changed / what system landed].' },
+      { src: '/videos/juniper-3.mp4', poster: '/videos/juniper-3.jpg', label: 'Day 3', caption: 'Day 3 — [what changed / what system landed].' },
+      { src: '/videos/juniper-4.mp4', poster: '/videos/juniper-4.jpg', label: 'Day 4', caption: 'Day 4 — [what changed / what system landed].' },
+      { src: '/videos/juniper-5.mp4', poster: '/videos/juniper-5.jpg', label: 'Day 5', caption: 'Day 5 — playable build, polish pass.' },
+    ],
   },
   'hackathon': {
     name:      'Hackathon Project',

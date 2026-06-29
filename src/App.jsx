@@ -1,10 +1,14 @@
 import './index.css'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Scene from './components/Scene'
 import { ProjectOverlay } from './components/ProjectOverlay'
+import LoadingScreen from './components/LoadingScreen'
+import WebGLFallback from './components/WebGLFallback'
+import { hasWebGL } from './lib/webgl'
 
 export default function App() {
   const [activeProject, setActiveProject] = useState(null)
+  const supportsWebGL = useMemo(() => hasWebGL(), [])
 
   // Face CTAs fire 'project:enter' with the project ID as detail.
   // Listening here keeps the event off the prop chain.
@@ -16,7 +20,8 @@ export default function App() {
 
   return (
     <>
-      {/* 3D cube + navigation — fades out when a project is open */}
+      {/* 3D cube + navigation — fades out when a project is open.
+          Falls back to a plain HTML menu if WebGL is unavailable. */}
       <div style={{
         position: 'absolute',
         inset: 0,
@@ -26,9 +31,13 @@ export default function App() {
         // for the cube to appear.
         transition: activeProject ? 'opacity 0.4s ease' : 'opacity 0.15s ease',
         pointerEvents: activeProject ? 'none' : 'auto',
+        overflowY: supportsWebGL ? 'hidden' : 'auto',
       }}>
-        <Scene />
+        {supportsWebGL ? <Scene /> : <WebGLFallback />}
       </div>
+
+      {/* Loading veil while the 3D scene streams in (WebGL path only) */}
+      {supportsWebGL && <LoadingScreen />}
 
       {/* Full-screen project overlay */}
       <ProjectOverlay

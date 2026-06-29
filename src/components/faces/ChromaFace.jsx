@@ -15,13 +15,20 @@ export default function ChromaFace({ isActive }) {
         justifyContent: "center",
         fontFamily: "system-ui, sans-serif",
         color: "#fff",
-        // Chroma gradient — swap for a FacePlane screenshot once one exists
+        // Gradient sits underneath as a fallback while the poster loads
         background: "linear-gradient(135deg, #2d1b69 0%, #11998e 100%)",
         overflow: "hidden",
       }}
     >
+      {/* Poster frame from the Chroma Awakening Level clip */}
+      <img
+        src="/videos/chroma-awakening.jpg"
+        alt=""
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+      />
+
       {/* Darkening veil for contrast */}
-      <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.38)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)" }} />
 
       {/* Content */}
       <div

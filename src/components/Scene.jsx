@@ -3,6 +3,7 @@ import { useNavigation } from "../hooks/useNavigation";
 import { useSwipe } from "../hooks/useSwipe";
 import { Cube } from "./Cube";
 import { CameraRig } from "./CameraRig";
+import { ResponsiveCamera } from "./ResponsiveCamera";
 import { FaceModel } from "./FaceModel";
 import { FacePlane } from "./FacePlane";
 import { NavigationUI } from "./NavigationUI";
@@ -141,6 +142,7 @@ export default function Scene() {
         />
 
         <CameraRig currentFace={currentFace} onTransitionEnd={unlock} />
+        <ResponsiveCamera />
       </Canvas>
       <NavigationUI navigation={navigation} />
     </div>

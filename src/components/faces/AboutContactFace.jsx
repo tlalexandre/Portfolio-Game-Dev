@@ -1,3 +1,5 @@
+import { useIsMobile } from "../../hooks/useIsMobile";
+
 const LINKS = [
   {
     label: "Email",
@@ -42,16 +44,20 @@ const S = {
 };
 
 export default function AboutContactFace({ isActive }) {
+  const isMobile = useIsMobile();
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
+        flexDirection: isMobile ? "column" : "row",
         color: "#fff",
         fontFamily: "system-ui, sans-serif",
-        padding: "36px 32px",
-        gap: "28px",
+        // On portrait phones the cube's side edges clip the face's outer ~12%,
+        // so pad inward (and stack) to keep the About/Contact content visible.
+        padding: isMobile ? "28px 76px" : "36px 32px",
+        gap: isMobile ? "18px" : "28px",
       }}
     >
       <style>{`
@@ -94,15 +100,21 @@ export default function AboutContactFace({ isActive }) {
       </div>
 
       {/* Divider */}
-      <div style={{ width: "1px", background: "rgba(255,255,255,0.08)", alignSelf: "stretch", flexShrink: 0 }} />
+      <div style={{
+        width: isMobile ? "auto" : "1px",
+        height: isMobile ? "1px" : "auto",
+        background: "rgba(255,255,255,0.08)",
+        alignSelf: "stretch",
+        flexShrink: 0,
+      }} />
 
-      {/* Contact — right column */}
-      <div style={{ width: "180px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
+      {/* Contact — right column (full width below About on mobile) */}
+      <div style={{ width: isMobile ? "100%" : "180px", flexShrink: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
         <h2 style={{ fontSize: "20px", fontWeight: "700", margin: 0, letterSpacing: "-0.5px" }}>
           Contact
         </h2>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <div style={{ display: "flex", flexDirection: isMobile ? "row" : "column", flexWrap: "wrap", gap: isMobile ? "14px 22px" : "14px" }}>
           {LINKS.map(({ label, icon, href, text }) => (
             <a
               key={label}
